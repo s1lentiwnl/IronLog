@@ -141,4 +141,60 @@ class Constants {
       'Risposta simulata in attesa dell\'integrazione AI finale.';
   static const String labelClose = 'Chiudi';
   static const String tooltipAiAssistant = 'Apri Assistente AI Sostituzioni';
+
+  // Planner defaults & presets
+  static const int defaultTargetSets = 3;
+  static const int defaultTargetReps = 8;
+  static const int defaultRestSeconds = 90;
+  static const List<int> restSecondsPresets = [60, 90, 120, 180];
+
+  // WorkoutPlanner UI strings (Italiano)
+  static const String labelPlannerSubtitle = 'Organizza la tua settimana';
+  static const String labelPlannerRestDayTitle = 'Giorno di riposo';
+  static const String labelPlannerRestDaySubtitle =
+      'Nessun esercizio pianificato per questo giorno';
+  static const String labelPlannerRestDayHint =
+      'Tocca "Aggiungi esercizio" per creare la scheda di questa giornata.';
+  static const String labelAddExercise = 'Aggiungi esercizio';
+  static const String labelDeleteExerciseTooltip = 'Elimina esercizio';
+  static const String labelRenameSplitTooltip = 'Rinomina seduta';
+  static const String labelClearDayTooltip = 'Svuota giornata';
+  static const String labelExerciseSingular = 'esercizio';
+  static const String labelExercisePlural = 'esercizi';
+  static const String labelSetSingular = 'serie';
+  static const String labelSetPlural = 'serie';
+  static const String labelRepsShort = 'rep';
+  static const String labelRestLabel = 'Recupero';
+  static const String labelCancel = 'Annulla';
+  static const String labelSave = 'Salva';
+  static const String labelClear = 'Svuota';
+
+  // Rename split & clear day dialogs (Italiano)
+  static const String labelRenameSplitTitle = 'Rinomina seduta';
+  static const String labelRenameSplitHint = 'Es. Push Day, Gambe, Full Body';
+  static const String labelRenameSplitEmptyError =
+      'Inserisci un nome valido per la seduta.';
+  static const String labelClearDayTitle = 'Svuota giornata';
+  static const String labelClearDayMessage =
+      'Vuoi eliminare tutti gli esercizi pianificati per questa giornata e renderla un giorno di riposo?';
+
+  // AddExerciseDialog UI strings (Italiano)
+  static const String labelAddExerciseDialogTitle = 'Nuovo esercizio';
+  static const String labelAddExerciseDialogSubtitle =
+      'Configura esercizio, volume e tempi di recupero.';
+  static const String labelFieldSplitName = 'Nome della seduta / split';
+  static const String labelFieldSplitHint = 'Es. Push Day';
+  static const String labelFieldSplitError =
+      'Inserisci il nome della seduta (es. Push Day).';
+  static const String labelFieldExerciseName = 'Nome esercizio';
+  static const String labelFieldExerciseHint = 'Es. Panca Piana';
+  static const String labelFieldExerciseError =
+      'Inserisci il nome dell\'esercizio.';
+  static const String labelFieldSets = 'Serie';
+  static const String labelFieldSetsError = 'Inserisci un numero > 0.';
+  static const String labelFieldReps = 'Ripetizioni';
+  static const String labelFieldRepsError = 'Inserisci un numero > 0.';
+  static const String labelFieldRestSeconds = 'Recupero (secondi)';
+  static const String labelFieldRestError = 'Inserisci un numero >= 0.';
+  static const String labelRestPresetsTitle = 'Recupero rapido';
 }

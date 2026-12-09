@@ -70,6 +70,15 @@ class Model extends ChangeNotifier {
     return '$dayShort, ${now.day} $monthShort';
   }
 
+  /// Restituisce il nome dello split per il giorno selezionato, oppure stringa
+  /// vuota se è un giorno di riposo.
+  String get currentDaySplitName {
+    if (plannedExercisesForSelectedDay.isEmpty) {
+      return '';
+    }
+    return plannedExercisesForSelectedDay.first.splitName.trim();
+  }
+
   /// Restituisce il nome dello split in maiuscolo per il giorno selezionato.
   String get selectedDaySplitName {
     if (plannedExercisesForSelectedDay.isEmpty) {
@@ -126,10 +135,8 @@ class Model extends ChangeNotifier {
 
   Future<void> addPlannedExercise(PlannedExercise exercise) async {
     await _dbManager.insertPlannedExercise(exercise);
-    if (exercise.dayOfWeek == selectedDayOfWeek) {
-      plannedExercisesForSelectedDay =
-          await _dbManager.getPlannedExercisesForDay(selectedDayOfWeek);
-    }
+    plannedExercisesForSelectedDay =
+        await _dbManager.getPlannedExercisesForDay(selectedDayOfWeek);
     notifyListeners();
   }
 
@@ -141,6 +148,22 @@ class Model extends ChangeNotifier {
   }
 
   Future<void> deletePlannedExercise(int id) => removePlannedExercise(id);
+
+  Future<void> updateSplitNameForDay(int dayOfWeek, String newSplitName) async {
+    final String normalizedSplit = newSplitName.trim();
+    if (normalizedSplit.isEmpty) return;
+    await _dbManager.updateSplitNameForDay(dayOfWeek, normalizedSplit);
+    plannedExercisesForSelectedDay =
+        await _dbManager.getPlannedExercisesForDay(selectedDayOfWeek);
+    notifyListeners();
+  }
+
+  Future<void> clearDayPlan(int dayOfWeek) async {
+    await _dbManager.clearDayPlan(dayOfWeek);
+    plannedExercisesForSelectedDay =
+        await _dbManager.getPlannedExercisesForDay(selectedDayOfWeek);
+    notifyListeners();
+  }
 
   Future<void> startNewWorkout(String name) async {
     final today = DateTime.now().toIso8601String().split('T').first;

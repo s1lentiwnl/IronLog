@@ -201,6 +201,25 @@ class DatabaseManager {
     );
   }
 
+  Future<void> updateSplitNameForDay(int dayOfWeek, String newSplitName) async {
+    final db = await database;
+    await db.update(
+      Constants.tablePlannedExercises,
+      {Constants.colPlannedSplitName: newSplitName},
+      where: '${Constants.colPlannedDayOfWeek} = ?',
+      whereArgs: [dayOfWeek],
+    );
+  }
+
+  Future<void> clearDayPlan(int dayOfWeek) async {
+    final db = await database;
+    await db.delete(
+      Constants.tablePlannedExercises,
+      where: '${Constants.colPlannedDayOfWeek} = ?',
+      whereArgs: [dayOfWeek],
+    );
+  }
+
   Future<List<PlannedExercise>> getPlannedExercisesForDay(int dayOfWeek) async {
     final db = await database;
     final List<Map<String, dynamic>> maps = await db.query(
